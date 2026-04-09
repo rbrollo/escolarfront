@@ -1,0 +1,294 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.pagina-alunos {
+  min-height: 100vh;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 20% 20%, #cfe0ff 0%, transparent 40%),
+    radial-gradient(circle at 90% 10%, #ffd8bf 0%, transparent 35%),
+    linear-gradient(160deg, #fdf6ed 0%, #eef6ff 100%);
+  color: #132336;
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.cabecalho p {
+  margin-top: 0.4rem;
+  color: #33526f;
+}
+
+.bloco-principal {
+  margin-top: 1.5rem;
+  display: block;
+}
+
+.lista {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #d7e3ef;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(26, 39, 54, 0.08);
+  padding: 1rem;
+}
+
+.lista h2 {
+  margin-top: 0;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.campo input,
+.campo select,
+button {
+  border: 1px solid #b7cbe0;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+button {
+  cursor: pointer;
+  background-color: #1365b5;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background-color: #f3f8fd;
+  color: #1b4a74;
+}
+
+button.danger {
+  background-color: #ba2f38;
+}
+
+.acoes-formulario {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.mensagem {
+  margin: 0.7rem 0 0;
+}
+
+.mensagem.erro {
+  color: #a52131;
+}
+
+.mensagem.sucesso {
+  color: #137a4d;
+}
+
+.topo-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.topo-lista p {
+  margin: 0.35rem 0 0;
+  color: #5b7288;
+}
+
+.topo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filtros-lista {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+
+.busca {
+  margin-bottom: 0;
+}
+
+.acoes-filtro,
+.acoes-paginacao {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.6rem;
+}
+
+.rodape-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.mensagem-paginacao {
+  margin: 0;
+  color: #33526f;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #e4edf5;
+  font-size: 0.9rem;
+}
+
+.acoes-linha {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(19, 35, 54, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 1040;
+}
+
+.modal-confirmacao {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 1050;
+}
+
+.modal-card {
+  width: min(32rem, 100%);
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #d7e3ef;
+  box-shadow: 0 20px 60px rgba(26, 39, 54, 0.24);
+  overflow: hidden;
+}
+
+.modal-header,
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.2rem;
+}
+
+.modal-header {
+  border-bottom: 1px solid #e4edf5;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.modal-body {
+  padding: 1rem 1.2rem;
+}
+
+.modal-body p {
+  margin: 0;
+  color: #33526f;
+  line-height: 1.5;
+}
+
+.modal-body p + p {
+  margin-top: 0.5rem;
+}
+
+.modal-fechar {
+  padding: 0.1rem 0.45rem;
+  border: 0;
+  background: transparent;
+  color: #5f7285;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.modal-fechar:hover {
+  background: #f4f8fb;
+  color: #132336;
+}
+
+.modal-footer {
+  justify-content: flex-end;
+  border-top: 1px solid #e4edf5;
+}
+
+.status-ativo,
+.status-inativo {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.status-ativo {
+  color: #0c7247;
+  background-color: #d9f4e8;
+}
+
+.status-inativo {
+  color: #8f1829;
+  background-color: #ffe2e6;
+}
+
+small {
+  color: #8c2f2f;
+}
+
+@media (max-width: 960px) {
+  .bloco-principal {
+    grid-template-columns: 1fr;
+  }
+
+  .pagina-alunos {
+    padding: 1rem;
+  }
+
+  .filtros-lista,
+  .rodape-lista {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

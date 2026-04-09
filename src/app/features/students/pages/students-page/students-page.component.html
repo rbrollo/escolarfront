@@ -1,0 +1,156 @@
+<main class="pagina-alunos">
+  <section class="bloco-principal">
+    <section class="lista">
+      <div class="topo-lista">
+        <div>
+          <h2>Alunos</h2>
+          <p>Consulte, filtre e gerencie os cadastros dos alunos.</p>
+        </div>
+
+        <div class="topo-acoes">
+          <button
+            type="button"
+            class="secundario"
+            (click)="carregarAlunos()"
+            [disabled]="carregando"
+          >
+            {{ carregando ? 'Atualizando...' : 'Atualizar lista' }}
+          </button>
+          <app-create-button label="Cadastrar" (action)="abrirModalCadastro()" />
+        </div>
+      </div>
+
+      <form class="filtros-lista" [formGroup]="filtroForm" (ngSubmit)="aplicarFiltro()">
+        <div class="campo busca">
+          <label for="filtroNome">Filtrar por nome</label>
+          <input
+            id="filtroNome"
+            type="text"
+            formControlName="nome"
+            placeholder="Digite o nome do aluno"
+          />
+        </div>
+        <div class="acoes-filtro">
+          <button type="submit" [disabled]="carregando">Buscar</button>
+          <button type="button" class="secundario" (click)="limparFiltro()" [disabled]="carregando">
+            Limpar filtro
+          </button>
+        </div>
+      </form>
+
+      @if (carregando) {
+        <p class="mensagem">Carregando alunos...</p>
+      } @else if (alunos.length === 0) {
+        <p class="mensagem">Nenhum aluno cadastrado.</p>
+      } @else {
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>CPF</th>
+              <th>Data nascimento</th>
+              <th>Email</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (aluno of alunos; track aluno.id) {
+              <tr>
+                <td>{{ aluno.nome }}</td>
+                <td>{{ aluno.cpf | cpf }}</td>
+                <td>{{ aluno.dataNascimento | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ aluno.email || '-' }}</td>             
+                <td class="acoes-linha">
+                  <button type="button" (click)="editar(aluno.id)">Editar</button>
+                  <button type="button" class="danger" (click)="abrirConfirmacaoExclusao(aluno.id)">
+                    Remover
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        <div class="rodape-lista">
+          <p class="mensagem-paginacao">
+            Página {{ paginaAtual }} de {{ totalPaginas }} • {{ totalRegistros }} registros
+          </p>
+          <div class="acoes-paginacao">
+            <button
+              type="button"
+              class="secundario"
+              (click)="irParaPaginaAnterior()"
+              [disabled]="carregando || paginaAtual <= 1"
+            >
+              Anterior
+            </button>
+            <button
+              type="button"
+              class="secundario"
+              (click)="irParaProximaPagina()"
+              [disabled]="carregando || paginaAtual >= totalPaginas"
+            >
+              Próxima
+            </button>
+          </div>
+        </div>
+      }
+    </section>
+  </section>
+
+  <app-student-form-modal
+    [aberto]="modalFormularioAberto"
+    [salvando]="salvando"
+    [emEdicao]="emEdicao"
+    [form]="alunosForm"
+    [statusRegistro]="statusRegistro"
+    (fechar)="fecharModalFormulario()"
+    (salvar)="salvar()"
+  />
+
+  @if (alunoPendenteExclusao) {
+    <div class="modal-backdrop" (click)="cancelarExclusao()"></div>
+    <section
+      class="modal-confirmacao"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-exclusao"
+    >
+      <div class="modal-card">
+        <header class="modal-header">
+          <h3 id="titulo-exclusao">Confirmar exclusão</h3>
+          <button
+            type="button"
+            class="modal-fechar"
+            (click)="cancelarExclusao()"
+            [disabled]="removendo"
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </header>
+
+        <div class="modal-body">
+          <p>
+            Deseja realmente remover o aluno <strong>{{ alunoPendenteExclusao.nome }}</strong>?
+          </p>
+          <p>Essa ação não poderá ser desfeita.</p>
+        </div>
+
+        <footer class="modal-footer">
+          <button
+            type="button"
+            class="secundario"
+            (click)="cancelarExclusao()"
+            [disabled]="removendo"
+          >
+            Cancelar
+          </button>
+          <button type="button" class="danger" (click)="confirmarExclusao()" [disabled]="removendo">
+            {{ removendo ? 'Removendo...' : 'Excluir aluno' }}
+          </button>
+        </footer>
+      </div>
+    </section>
+  }
+</main>

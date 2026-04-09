@@ -1,0 +1,106 @@
+@import 'ngx-toastr/toastr';
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --toast-success: #28a745;
+  --toast-error: #dc3545;
+  --toast-info: #17a2b8;
+  --toast-warning: #ffc107;
+  --toast-surface: rgba(255, 255, 255, 0.96);
+  --toast-text: #1f2d3d;
+  --toast-muted: #6c757d;
+  --toast-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  --font-sans:
+    'Manrope',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: #132336;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.toast-container.toast-top-right {
+  top: 1rem;
+  right: 1rem;
+}
+
+.toast-container .ngx-toastr.adminlte-toast {
+  width: min(22rem, calc(100vw - 2rem));
+  border-radius: 0.25rem;
+  box-shadow: var(--toast-shadow);
+  background-image: none;
+  background-color: var(--toast-surface);
+  color: var(--toast-text);
+  padding: 0.9rem 1rem 0.8rem 1rem;
+  border-left: 0.35rem solid transparent;
+}
+
+.toast-container .ngx-toastr.adminlte-toast:hover {
+  box-shadow: 0 0.75rem 1.4rem rgba(0, 0, 0, 0.2);
+}
+
+.toast-container .ngx-toastr.adminlte-toast.toast-success {
+  border-left-color: var(--toast-success);
+}
+
+.toast-container .ngx-toastr.adminlte-toast.toast-error {
+  border-left-color: var(--toast-error);
+}
+
+.toast-container .ngx-toastr.adminlte-toast.toast-info {
+  border-left-color: var(--toast-info);
+}
+
+.toast-container .ngx-toastr.adminlte-toast.toast-warning {
+  border-left-color: var(--toast-warning);
+}
+
+.toast-container .adminlte-toast .toast-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.toast-container .adminlte-toast .toast-message {
+  color: var(--toast-muted);
+  line-height: 1.4;
+}
+
+.toast-container .adminlte-toast .toast-close-button {
+  right: 0;
+  top: -0.1rem;
+  color: #64748b;
+  opacity: 1;
+  text-shadow: none;
+}
+
+.toast-container .adminlte-toast .toast-close-button:hover {
+  color: #1f2d3d;
+}
+
+.toast-container .adminlte-toast .toast-progress {
+  height: 0.2rem;
+  opacity: 1;
+  background: rgba(31, 45, 61, 0.18);
+}

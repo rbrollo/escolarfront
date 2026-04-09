@@ -1,0 +1,72 @@
+@if (aberto) {
+  <div class="modal-backdrop" (click)="onFechar()"></div>
+  <section
+    class="modal-confirmacao modal-formulario"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-formulario"
+  >
+    <div class="modal-card modal-card-formulario">
+      <header class="modal-header">
+        <h3 id="titulo-formulario">{{ emEdicao ? 'Editar aluno' : 'Cadastrar aluno' }}</h3>
+        <button
+          type="button"
+          class="modal-fechar"
+          (click)="onFechar()"
+          [disabled]="salvando"
+          aria-label="Fechar"
+        >
+          ×
+        </button>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="onSalvar()" class="formulario-modal-body">
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" formControlName="nome" placeholder="Nome completo" />
+          @if (form.controls['nome'].touched && form.controls['nome'].invalid) {
+            <small>Informe um nome com pelo menos 3 caracteres.</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input
+            id="cpf"
+            type="text"
+            maxlength="14"
+            formControlName="cpf"
+            appCpfMask
+            inputmode="numeric"
+            placeholder="000.000.000-00"
+          />
+          @if (form.controls['cpf'].touched && form.controls['cpf'].invalid) {
+            <small>Informe um CPF com 11 números.</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="dataNascimento">Data de nascimento</label>
+          <input id="dataNascimento" type="date" formControlName="dataNascimento" />
+        </div>
+
+        <div class="campo">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" placeholder="exemplo@escola.com" />
+          @if (form.controls['email'].touched && form.controls['email'].invalid) {
+            <small>Informe um e-mail válido.</small>
+          }
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" class="secundario" (click)="onFechar()" [disabled]="salvando">
+            Cancelar
+          </button>
+          <button type="submit" [disabled]="salvando">
+            {{ salvando ? 'Salvando...' : emEdicao ? 'Atualizar aluno' : 'Cadastrar aluno' }}
+          </button>
+        </footer>
+      </form>
+    </div>
+  </section>
+}

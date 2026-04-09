@@ -1,0 +1,114 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.campo input,
+.campo select,
+button {
+  border: 1px solid #b7cbe0;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+button {
+  cursor: pointer;
+  background-color: #1365b5;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background-color: #f3f8fd;
+  color: #1b4a74;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(19, 35, 54, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 1040;
+}
+
+.modal-confirmacao {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 1050;
+}
+
+.modal-formulario {
+  align-items: center;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #d7e3ef;
+  box-shadow: 0 20px 60px rgba(26, 39, 54, 0.24);
+  overflow: hidden;
+}
+
+.modal-card-formulario {
+  width: min(38rem, 100%);
+}
+
+.formulario-modal-body {
+  padding: 1rem 1.2rem 1.2rem;
+}
+
+.modal-header,
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.2rem;
+}
+
+.modal-header {
+  border-bottom: 1px solid #e4edf5;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.modal-fechar {
+  padding: 0.1rem 0.45rem;
+  border: 0;
+  background: transparent;
+  color: #5f7285;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.modal-fechar:hover {
+  background: #f4f8fb;
+  color: #132336;
+}
+
+.modal-footer {
+  justify-content: flex-end;
+  border-top: 1px solid #e4edf5;
+}
+
+small {
+  color: #8c2f2f;
+}

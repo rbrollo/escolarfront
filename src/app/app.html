@@ -1,0 +1,79 @@
+<div class="app-shell">
+  @if (sidebarAberta) {
+    <button
+      type="button"
+      class="app-overlay"
+      (click)="fecharSidebar()"
+      aria-label="Fechar menu"
+    ></button>
+  }
+
+  <aside class="app-sidebar" [class.app-sidebar-aberta]="sidebarAberta">
+    <div class="brand">
+      <div class="brand-mark">ES</div>
+      <div>
+        <strong>Escolar</strong>
+        <p>Painel administrativo</p>
+      </div>
+      <button
+        type="button"
+        class="sidebar-close"
+        (click)="fecharSidebar()"
+        aria-label="Fechar menu"
+      >
+        ×
+      </button>
+    </div>
+
+    <nav class="menu">
+      <p class="menu-label">Navegação</p>
+
+      @for (item of menuItems; track item.label) {
+        @if (item.disabled) {
+          <button type="button" class="menu-item menu-item-disabled" disabled>
+            <span class="menu-item-copy">
+              <strong>{{ item.label }}</strong>
+              <small>{{ item.descricao }}</small>
+            </span>
+            <span class="menu-badge">Em breve</span>
+          </button>
+        } @else {
+          <a
+            [routerLink]="item.route!"
+            routerLinkActive="menu-item-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="menu-item"
+            (click)="fecharSidebar()"
+          >
+            <span class="menu-item-copy">
+              <strong>{{ item.label }}</strong>
+              <small>{{ item.descricao }}</small>
+            </span>
+          </a>
+        }
+      }
+    </nav>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button
+        type="button"
+        class="menu-toggle"
+        (click)="abrirSidebar()"
+        aria-label="Abrir menu"
+      >
+        ☰
+      </button>
+
+      <div class="topbar-copy">
+        <strong>Sistema Escolar</strong>
+        <span>Gestão acadêmica</span>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
