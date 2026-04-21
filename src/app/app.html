@@ -29,15 +29,7 @@
       <p class="menu-label">Navegação</p>
 
       @for (item of menuItems; track item.label) {
-        @if (item.disabled) {
-          <button type="button" class="menu-item menu-item-disabled" disabled>
-            <span class="menu-item-copy">
-              <strong>{{ item.label }}</strong>
-              <small>{{ item.descricao }}</small>
-            </span>
-            <span class="menu-badge">Em breve</span>
-          </button>
-        } @else {
+       
           <a
             [routerLink]="item.route!"
             routerLinkActive="menu-item-active"
@@ -51,7 +43,6 @@
             </span>
           </a>
         }
-      }
     </nav>
   </aside>
 

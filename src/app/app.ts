@@ -15,33 +15,13 @@ export class App {
     {
       label: 'Alunos',
       descricao: 'Cadastros e consultas',
-      route: '/',
-      disabled: false
-    },
-    {
-      label: 'Turmas',
-      descricao: 'Organização acadêmica',
-      route: null,
-      disabled: true
-    },
+      route: '/alunos'
+    },    
     {
       label: 'Professores',
       descricao: 'Equipe pedagógica',
-      route: null,
-      disabled: true
-    },
-    {
-      label: 'Relatórios',
-      descricao: 'Indicadores e impressões',
-      route: null,
-      disabled: true
-    },
-    {
-      label: 'Configurações',
-      descricao: 'Parâmetros do sistema',
-      route: null,
-      disabled: true
-    }
+      route: "/professores"
+    }   
   ];
 
   abrirSidebar(): void {
